@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sophia Premium</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background: radial-gradient(circle at top, #3a1200, #050505 70%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .app {
+            width: 92%;
+            max-width: 950px;
+            height: 620px;
+            background: #080808;
+            border: 1px solid #ff5a00;
+            border-radius: 28px;
+            box-shadow: 0 0 45px rgba(255, 90, 0, 0.35);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 34%;
+            background: linear-gradient(160deg, #050505, #ff5a00);
+            color: white;
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-size: 26px;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            margin-top: 12px;
+            font-size: 15px;
+            color: #ffe0cc;
+            line-height: 1.5;
+        }
+
+        .badge {
+            background: rgba(0,0,0,0.35);
+            padding: 12px 15px;
+            border-radius: 14px;
+            font-size: 14px;
+        }
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0b0b0f;
+        }
+
+        .header {
+            padding: 20px 24px;
+            border-bottom: 1px solid #2a1208;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5a00, #ff2200);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .status {
+            color: #ffb380;
+            font-size: 13px;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 22px;
+            overflow-y: auto;
+            background: #090909;
+        }
+
+        .message {
+            width: fit-content;
+            max-width: 78%;
+            padding: 12px 16px;
+            margin: 10px 0;
+            border-radius: 18px;
+            line-height: 1.45;
+            font-size: 15px;
+            white-space: pre-line;
+        }
+
+        .bot {
+            background: #18181b;
+            color: white;
+            border: 1px solid #ff5a00;
+        }
+
+        .user {
+            margin-left: auto;
+            color: white;
+            background: linear-gradient(135deg, #ff5a00, #ff2200);
+        }
+
+        .action-zone {
+            padding: 12px 22px;
+            border-top: 1px solid #2a1208;
+            background: #0b0b0f;
+        }
+
+        .devis-button {
+            width: 100%;
+            border: none;
+            padding: 13px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff5a00, #ff2200);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+            padding: 14px 22px;
+            background: #0b0b0f;
+            border-top: 1px solid #2a1208;
+        }
+
+        input {
+            flex: 1;
+            background: #111113;
+            color: white;
+            border: 1px solid #ff5a00;
+            border-radius: 25px;
+            padding: 14px 16px;
+            outline: none;
+            font-size: 15px;
+            min-width: 0;
+        }
+
+        button.send {
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff5a00, #ff2200);
+            color: white;
+            cursor: pointer;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .login {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 40px;
+            color: white;
+            text-align: center;
+        }
+
+        .login h2 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .login p {
+            color: #ffb380;
+        }
+
+        .password-row {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .error {
+            display: none;
+            margin-top: 14px;
+            color: #ff4d4d;
+            font-weight: 700;
+        }
+
+        .typing-box {
+            width: 88px;
+            height: 42px;
+            background: #18181b;
+            border: 1px solid #ff5a00;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 7px;
+            color: #ffb380;
+            font-size: 20px;
+        }
+
+        .typing-dots span {
+            animation: blink 1.2s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes blink {
+            0% { opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { opacity: 0.2; }
+        }
+
+        .price {
+            font-family: Arial, sans-serif;
+            font-weight: 800;
+            color: #ffb380;
+        }
+
+        .reservation-btn, .paypal-btn {
+            display: block;
+            width: fit-content;
+            margin: 12px 0;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #ff5a00, #ff2200);
+            color: white;
+            font-weight: 800;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 15px;
+        }
+
+        @media (max-width: 750px) {
+            .app {
+                width: 95%;
+                height: 90vh;
+            }
+
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <div class="sidebar">
+        <div>
+            <div class="brand">Sophia Premium</div>
+            <div class="subtitle">
+                Assistant intelligent pour location de véhicules.
+                Devis, réservation et accompagnement client.
+            </div>
+        </div>
+
+        <div class="badge">
+            Réponse instantanée • Devis personnalisé • Expérience premium
+        </div>
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div class="avatar">S</div>
+            <div>
+                <strong>Sophia</strong><br>
+                <span class="status">Assistante premium • En ligne</span>
+            </div>
+        </div>
+
+        <div id="loginPage" class="login">
+            <h2>Accès sécurisé</h2>
+            <p>Entrez le mot de passe pour accéder à la démonstration premium.</p>
+
+            <div class="password-row">
+                <input type="password" id="passwordInput" placeholder="Mot de passe">
+                <button class="send" onclick="togglePassword()">👁</button>
+                <button class="send" onclick="checkPassword()">➤</button>
+            </div>
+
+            <div id="loginError" class="error">Mot de passe incorrect</div>
+        </div>
+
+        <div id="chatPage" style="display:none; flex:1; flex-direction:column; min-height:0;">
+            <div class="chat-box" id="chatBox">
+                <div class="message bot">
+Bienvenue.
+
+Je suis Sophia, votre assistante virtuelle premium.
+Je peux répondre à vos questions, générer un devis personnalisé et vous accompagner dans votre demande de réservation.
+                </div>
+            </div>
+
+            <div class="action-zone">
+                <button class="devis-button" onclick="demarrerDevis()">📄 Obtenir un devis</button>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="message" placeholder="Écrivez votre message...">
+                <button class="send" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+let input = null;
+let chatBox = null;
+
+let modeDevis = false;
+let etapeDevis = null;
+
+let modeReservation = false;
+let etapeReservation = null;
+
+let donneesDevis = {
+    voiture: "",
+    jours: "",
+    livraison: "",
+    vehiculeNom: "",
+    total: "",
+    acompte: ""
+};
+
+let donneesReservation = {
+    nom: "",
+    prenom: "",
+    telephone: ""
+};
+
+const lienPaypal = "https://www.paypal.me/AdamJaillet118";
+
+function attendre(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+function togglePassword() {
+    const passwordInput = document.getElementById("passwordInput");
+    passwordInput.type = passwordInput.type === "password" ? "text" : "password";
+}
+
+async function checkPassword() {
+    const password = document.getElementById("passwordInput").value.trim();
+    const error = document.getElementById("loginError");
+
+    const response = await fetch("/verifier-mdp", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: password })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("chatPage").style.display = "flex";
+
+        input = document.getElementById("message");
+        chatBox = document.getElementById("chatBox");
+
+        input.focus();
+
+        input.addEventListener("keydown", function(event) {
+            if (event.key === "Enter") sendMessage();
+        });
+    } else {
+        error.style.display = "block";
+    }
+}
+
+document.getElementById("passwordInput").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") checkPassword();
+});
+
+async function demarrerDevis() {
+    modeDevis = true;
+    etapeDevis = "voiture";
+    donneesDevis = { voiture: "", jours: "", livraison: "", vehiculeNom: "", total: "", acompte: "" };
+
+    addTypingMessage();
+    await attendre(1500);
+    removeTypingMessage();
+
+    addMessage("Très bien. Pour établir votre devis, quel véhicule souhaitez-vous louer ?\n\nVéhicules disponibles :\n• RS3\n• A45S\n• Golf 8R", "bot");
+}
+
+async function sendMessage() {
+    let message = input.value.trim();
+    if (message === "") return;
+
+    addMessage(message, "user");
+    input.value = "";
+
+    if (modeReservation) {
+        gererReservation(message);
+        return;
+    }
+
+    if (modeDevis) {
+        gererDevis(message);
+        return;
+    }
+
+    addTypingMessage();
+
+    try {
+        let response = await fetch("/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ message: message })
+        });
+
+        let data = await response.json();
+
+        await attendre(1500);
+        removeTypingMessage();
+        addMessage(data.reply, "bot");
+    } catch {
+        await attendre(1500);
+        removeTypingMessage();
+        addMessage("Une erreur est survenue. Merci de réessayer.", "bot");
+    }
+}
+
+async function gererDevis(message) {
+    if (etapeDevis === "voiture") {
+        donneesDevis.voiture = message.toLowerCase().replaceAll(" ", "");
+        etapeDevis = "jours";
+
+        addTypingMessage();
+        await attendre(1500);
+        removeTypingMessage();
+
+        addMessage("Parfait. Combien de jours souhaitez-vous louer le véhicule ?", "bot");
+        return;
+    }
+
+    if (etapeDevis === "jours") {
+        donneesDevis.jours = message;
+        etapeDevis = "livraison";
+
+        addTypingMessage();
+        await attendre(1500);
+        removeTypingMessage();
+
+        addMessage("Souhaitez-vous une livraison du véhicule ?", "bot");
+        return;
+    }
+
+    if (etapeDevis === "livraison") {
+        donneesDevis.livraison = message.toLowerCase();
+
+        addTypingMessage();
+
+        try {
+            let response = await fetch("/devis", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    voiture: donneesDevis.voiture,
+                    jours: donneesDevis.jours,
+                    livraison: donneesDevis.livraison
+                })
+            });
+
+            let data = await response.json();
+
+            await attendre(1500);
+            removeTypingMessage();
+
+            if (data.error) {
+                addMessage(data.error, "bot");
+            } else {
+                donneesDevis.vehiculeNom = data.vehicule;
+                donneesDevis.total = data.total;
+                donneesDevis.acompte = data.acompte;
+
+                addMessage(data.devis, "bot");
+                setTimeout(addReservationButton, 600);
+            }
+
+        } catch {
+            await attendre(1500);
+            removeTypingMessage();
+            addMessage("Une erreur est survenue pendant la génération du devis.", "bot");
+        }
+
+        modeDevis = false;
+        etapeDevis = null;
+    }
+}
+
+function addReservationButton() {
+    const button = document.createElement("button");
+    button.classList.add("reservation-btn");
+    button.innerText = "Je souhaite réserver";
+
+    button.onclick = () => {
+        modeReservation = true;
+        etapeReservation = "nom";
+        donneesReservation = { nom: "", prenom: "", telephone: "" };
+        addMessage("Parfait. Quel est votre nom ?", "bot");
+    };
+
+    chatBox.appendChild(button);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+async function gererReservation(message) {
+    if (etapeReservation === "nom") {
+        donneesReservation.nom = message;
+        etapeReservation = "prenom";
+
+        addTypingMessage();
+        await attendre(1000);
+        removeTypingMessage();
+
+        addMessage("Merci. Quel est votre prénom ?", "bot");
+        return;
+    }
+
+    if (etapeReservation === "prenom") {
+        donneesReservation.prenom = message;
+        etapeReservation = "telephone";
+
+        addTypingMessage();
+        await attendre(1000);
+        removeTypingMessage();
+
+        addMessage("Parfait. Quel est votre numéro de téléphone ?", "bot");
+        return;
+    }
+
+    if (etapeReservation === "telephone") {
+        donneesReservation.telephone = message;
+
+        await enregistrerReservation();
+
+        addMessage(
+            "Votre demande de réservation a bien été enregistrée.\n\n" +
+            "Récapitulatif :\n" +
+            "Nom : " + donneesReservation.nom + "\n" +
+            "Prénom : " + donneesReservation.prenom + "\n" +
+            "Téléphone : " + donneesReservation.telephone + "\n\n" +
+            "Véhicule : " + donneesDevis.vehiculeNom + "\n" +
+            "Durée : " + donneesDevis.jours + " jour(s)\n" +
+            "Total : " + donneesDevis.total + " €\n" +
+            "Acompte : " + donneesDevis.acompte + " €\n\n" +
+            "Vous pouvez maintenant payer l'acompte via le bouton ci-dessous.",
+            "bot"
+        );
+
+        addPaypalButton();
+
+        modeReservation = false;
+        etapeReservation = null;
+    }
+}
+
+async function enregistrerReservation() {
+    await fetch("/reservation", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            nom: donneesReservation.nom,
+            prenom: donneesReservation.prenom,
+            telephone: donneesReservation.telephone,
+            vehicule: donneesDevis.vehiculeNom,
+            jours: donneesDevis.jours,
+            livraison: donneesDevis.livraison,
+            total: donneesDevis.total,
+            acompte: donneesDevis.acompte
+        })
+    });
+}
+
+function addPaypalButton() {
+    const link = document.createElement("a");
+    link.href = lienPaypal;
+    link.target = "_blank";
+    link.classList.add("paypal-btn");
+    link.innerText = "Payer l'acompte";
+
+    chatBox.appendChild(link);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function escapeHtml(text) {
+    return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function formatPrices(text) {
+    let safeText = escapeHtml(text);
+    return safeText.replace(/(\d+(?:[.,]\d+)?\s?€)/g, '<span class="price">$1</span>');
+}
+
+function addMessage(text, sender) {
+    let msg = document.createElement("div");
+    msg.classList.add("message", sender);
+
+    if (sender === "bot") msg.innerHTML = formatPrices(text);
+    else msg.innerText = text;
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function addTypingMessage() {
+    removeTypingMessage();
+
+    let msg = document.createElement("div");
+    msg.classList.add("typing-box");
+    msg.id = "typing";
+
+    msg.innerHTML = `
+        <div class="typing-dots">
+            <span>•</span><span>•</span><span>•</span>
+        </div>
+    `;
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function removeTypingMessage() {
+    let typing = document.getElementById("typing");
+    if (typing) typing.remove();
+}
+</script>
+
+</body>
+</html>
