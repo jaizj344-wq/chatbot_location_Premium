@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 
 app = Flask(__name__)
 
-MOT_DE_PASSE = "LVP-2026"
+MOT_DE_PASSE = "LVP/26"
 
 with open("faq.json", "r", encoding="utf-8") as f:
     faq = json.load(f)

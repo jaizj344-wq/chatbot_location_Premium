@@ -242,7 +242,7 @@
             color: #ffb380;
         }
 
-        .reservation-btn, .paypal-btn {
+        .reservation-btn, .paypal-btn, .whatsapp-btn, .pdf-link {
             display: block;
             width: fit-content;
             margin: 12px 0;
@@ -255,6 +255,19 @@
             cursor: pointer;
             text-decoration: none;
             font-size: 15px;
+        }
+
+        .pdf-link {
+            font-size: 13px;
+            padding: 9px 14px;
+            background: #18181b;
+            border: 1px solid #ff5a00;
+            color: #ffb380;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: white;
         }
 
         @media (max-width: 750px) {
@@ -360,6 +373,7 @@ let donneesReservation = {
 };
 
 const lienPaypal = "https://www.paypal.me/AdamJaillet118";
+const lienWhatsapp = "https://wa.me/33781755710";
 
 function attendre(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -474,7 +488,7 @@ async function gererDevis(message) {
         await attendre(1500);
         removeTypingMessage();
 
-        addMessage("Souhaitez-vous une livraison du véhicule ?", "bot");
+        addMessage("Souhaitez-vous une livraison du véhicule ? Répondez par oui ou non.", "bot");
         return;
     }
 
@@ -507,6 +521,7 @@ async function gererDevis(message) {
                 donneesDevis.acompte = data.acompte;
 
                 addMessage(data.devis, "bot");
+                addPdfLink();
                 setTimeout(addReservationButton, 600);
             }
 
@@ -519,6 +534,17 @@ async function gererDevis(message) {
         modeDevis = false;
         etapeDevis = null;
     }
+}
+
+function addPdfLink() {
+    const link = document.createElement("a");
+    link.href = "/devis-pdf";
+    link.target = "_blank";
+    link.classList.add("pdf-link");
+    link.innerText = "Télécharger le devis (PDF)";
+
+    chatBox.appendChild(link);
+    chatBox.scrollTop = chatBox.scrollHeight;
 }
 
 function addReservationButton() {
@@ -577,11 +603,12 @@ async function gererReservation(message) {
             "Durée : " + donneesDevis.jours + " jour(s)\n" +
             "Total : " + donneesDevis.total + " €\n" +
             "Acompte : " + donneesDevis.acompte + " €\n\n" +
-            "Vous pouvez maintenant payer l'acompte via le bouton ci-dessous.",
+            "Vous pouvez maintenant payer l'acompte ou contacter le loueur.",
             "bot"
         );
 
         addPaypalButton();
+        addWhatsappButton();
 
         modeReservation = false;
         etapeReservation = null;
@@ -611,6 +638,17 @@ function addPaypalButton() {
     link.target = "_blank";
     link.classList.add("paypal-btn");
     link.innerText = "Payer l'acompte";
+
+    chatBox.appendChild(link);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+function addWhatsappButton() {
+    const link = document.createElement("a");
+    link.href = lienWhatsapp;
+    link.target = "_blank";
+    link.classList.add("whatsapp-btn");
+    link.innerText = "Contacter sur WhatsApp";
 
     chatBox.appendChild(link);
     chatBox.scrollTop = chatBox.scrollHeight;
