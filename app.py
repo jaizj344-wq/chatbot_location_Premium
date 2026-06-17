@@ -8,6 +8,7 @@ from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
+EMAIL_LOUEUR = "jefhai74@gmail.com"
 app = Flask(__name__)
 
 MOT_DE_PASSE = "LVP/26"

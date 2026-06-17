@@ -374,6 +374,16 @@ let donneesReservation = {
 
 const lienPaypal = "https://www.paypal.me/AdamJaillet118";
 const lienWhatsapp = "https://wa.me/33781755710";
+function addWhatsappButton() {
+    const link = document.createElement("a");
+    link.href = lienWhatsapp;
+    link.target = "_blank";
+    link.classList.add("whatsapp-btn");
+    link.innerText = "Contacter sur WhatsApp";
+
+    chatBox.appendChild(link);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
 
 function attendre(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
