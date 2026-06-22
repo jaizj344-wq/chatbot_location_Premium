@@ -1,286 +1,468 @@
 <!DOCTYPE html>
-<html>
+<html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sophia Premium</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sophia Premium</title>
 
-    <style>
-        * { box-sizing: border-box; }
+<style>
+* { box-sizing: border-box; }
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: Arial, sans-serif;
-            background: radial-gradient(circle at top, #3a1200, #050505 70%);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #0b1b34, #020617 75%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+}
 
-        .app {
-            width: 92%;
-            max-width: 950px;
-            height: 620px;
-            background: #080808;
-            border: 1px solid #ff5a00;
-            border-radius: 28px;
-            box-shadow: 0 0 45px rgba(255, 90, 0, 0.35);
-            display: flex;
-            overflow: hidden;
-        }
+.app {
+    width: 94%;
+    max-width: 1180px;
+    height: 720px;
+    display: flex;
+    overflow: hidden;
+    border-radius: 28px;
+    background: #07111f;
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow: 0 30px 90px rgba(0,0,0,0.60);
+}
 
-        .sidebar {
-            width: 34%;
-            background: linear-gradient(160deg, #050505, #ff5a00);
-            color: white;
-            padding: 35px 25px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
+.sidebar {
+    width: 36%;
+    padding: 46px;
+    background: linear-gradient(180deg, #06101f, #071a33);
+    border-right: 1px solid rgba(255,255,255,0.08);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
 
-        .brand {
-            font-size: 26px;
-            font-weight: 800;
-        }
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
 
-        .subtitle {
-            margin-top: 12px;
-            font-size: 15px;
-            color: #ffe0cc;
-            line-height: 1.5;
-        }
+.logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    border: 1px solid rgba(96,165,250,0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    font-weight: 900;
+    color: #3b82f6;
+    box-shadow: 0 0 30px rgba(37,99,235,0.35);
+}
 
-        .badge {
-            background: rgba(0,0,0,0.35);
-            padding: 12px 15px;
-            border-radius: 14px;
-            font-size: 14px;
-        }
+.brand {
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1;
+}
 
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            background: #0b0b0f;
-        }
+.brand span {
+    display: block;
+    margin-top: 10px;
+    font-size: 14px;
+    color: #3b82f6;
+    letter-spacing: 5px;
+}
 
-        .header {
-            padding: 20px 24px;
-            border-bottom: 1px solid #2a1208;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
+.sidebar-title {
+    margin-top: 80px;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.35;
+}
 
-        .avatar {
-            width: 42px;
-            height: 42px;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff5a00, #ff2200);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 800;
-        }
+.sidebar-title .blue {
+    color: #3b82f6;
+}
 
-        .status {
-            color: #ffb380;
-            font-size: 13px;
-        }
+.sidebar-text {
+    margin-top: 32px;
+    color: #aab4c4;
+    font-size: 20px;
+    line-height: 1.6;
+}
 
-        .chat-box {
-            flex: 1;
-            padding: 22px;
-            overflow-y: auto;
-            background: #090909;
-        }
+.features {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
 
-        .message {
-            width: fit-content;
-            max-width: 78%;
-            padding: 12px 16px;
-            margin: 10px 0;
-            border-radius: 18px;
-            line-height: 1.45;
-            font-size: 15px;
-            white-space: pre-line;
-        }
+.feature {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
 
-        .bot {
-            background: #18181b;
-            color: white;
-            border: 1px solid #ff5a00;
-        }
+.feature-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(96,165,250,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+    font-size: 25px;
+}
 
-        .user {
-            margin-left: auto;
-            color: white;
-            background: linear-gradient(135deg, #ff5a00, #ff2200);
-        }
+.feature strong {
+    font-size: 16px;
+}
 
-        .action-zone {
-            padding: 12px 22px;
-            border-top: 1px solid #2a1208;
-            background: #0b0b0f;
-        }
+.feature p {
+    margin: 4px 0 0;
+    color: #9ca3af;
+    font-size: 15px;
+}
 
-        .devis-button {
-            width: 100%;
-            border: none;
-            padding: 13px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #ff5a00, #ff2200);
-            color: white;
-            font-weight: 800;
-            cursor: pointer;
-            font-size: 15px;
-        }
+.main {
+    flex: 1;
+    background: radial-gradient(circle at center, #111827, #050913 70%);
+    display: flex;
+    flex-direction: column;
+}
 
-        .input-area {
-            display: flex;
-            gap: 10px;
-            padding: 14px 22px;
-            background: #0b0b0f;
-            border-top: 1px solid #2a1208;
-        }
+.header {
+    padding: 44px 70px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
 
-        input {
-            flex: 1;
-            background: #111113;
-            color: white;
-            border: 1px solid #ff5a00;
-            border-radius: 25px;
-            padding: 14px 16px;
-            outline: none;
-            font-size: 15px;
-            min-width: 0;
-        }
+.avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 1px solid #3b82f6;
+    color: #3b82f6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    background: rgba(15,23,42,0.85);
+}
 
-        button.send {
-            width: 48px;
-            height: 48px;
-            border: none;
-            border-radius: 50%;
-            background: linear-gradient(135deg, #ff5a00, #ff2200);
-            color: white;
-            cursor: pointer;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
+.header strong {
+    font-size: 26px;
+}
 
-        .login {
-            height: 100%;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            padding: 40px;
-            color: white;
-            text-align: center;
-        }
+.status {
+    display: inline-block;
+    margin-top: 6px;
+    color: #9ca3af;
+    font-size: 17px;
+}
 
-        .login h2 {
-            margin: 0;
-            font-size: 30px;
-        }
+.status .online {
+    color: #22c55e;
+}
 
-        .login p {
-            color: #ffb380;
-        }
+.login {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: -35px;
+    text-align: center;
+    padding: 30px;
+}
 
-        .password-row {
-            margin-top: 20px;
-            display: flex;
-            gap: 10px;
-        }
+.lock-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(37,99,235,0.35), rgba(15,23,42,0.35));
+    border: 1px solid rgba(96,165,250,0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+    font-size: 56px;
+    margin-bottom: 34px;
+}
 
-        .error {
-            display: none;
-            margin-top: 14px;
-            color: #ff4d4d;
-            font-weight: 700;
-        }
+.login h2 {
+    font-size: 46px;
+    margin: 0;
+}
 
-        .typing-box {
-            width: 88px;
-            height: 42px;
-            background: #18181b;
-            border: 1px solid #ff5a00;
-            border-radius: 18px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 10px 0;
-        }
+.login p {
+    color: #aab4c4;
+    font-size: 19px;
+    line-height: 1.5;
+    margin: 22px 0 34px;
+}
 
-        .typing-dots {
-            display: flex;
-            gap: 7px;
-            color: #ffb380;
-            font-size: 20px;
-        }
+.password-box {
+    width: 520px;
+    max-width: 100%;
+    height: 64px;
+    border-radius: 16px;
+    border: 1px solid rgba(148,163,184,0.25);
+    background: rgba(15,23,42,0.68);
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+    gap: 12px;
+}
 
-        .typing-dots span {
-            animation: blink 1.2s infinite;
-        }
+.password-box span {
+    color: #9ca3af;
+    font-size: 24px;
+}
 
-        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+.password-box input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    outline: none;
+    font-size: 18px;
+}
 
-        @keyframes blink {
-            0% { opacity: 0.2; }
-            50% { opacity: 1; }
-            100% { opacity: 0.2; }
-        }
+.eye-btn {
+    background: transparent;
+    border: none;
+    color: #9ca3af;
+    cursor: pointer;
+    font-size: 22px;
+}
 
-        .price {
-            font-family: Arial, sans-serif;
-            font-weight: 800;
-            color: #ffb380;
-        }
+.login-btn {
+    margin-top: 30px;
+    width: 520px;
+    max-width: 100%;
+    height: 70px;
+    border: none;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 12px 35px rgba(37,99,235,0.30);
+}
 
-        .reservation-btn, .paypal-btn, .whatsapp-btn, .pdf-link {
-            display: block;
-            width: fit-content;
-            margin: 12px 0;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #ff5a00, #ff2200);
-            color: white;
-            font-weight: 800;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 15px;
-        }
+.error {
+    display: none;
+    margin-top: 18px;
+    color: #f87171;
+    font-weight: 700;
+}
 
-        .pdf-link {
-            font-size: 13px;
-            padding: 9px 14px;
-            background: #18181b;
-            border: 1px solid #ff5a00;
-            color: #ffb380;
-        }
+.bottom-info {
+    display: flex;
+    justify-content: center;
+    gap: 55px;
+    padding: 0 50px 45px;
+    color: #9ca3af;
+}
 
-        .whatsapp-btn {
-            background: #25D366;
-            color: white;
-        }
+.info-item {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
 
-        @media (max-width: 750px) {
-            .app {
-                width: 95%;
-                height: 90vh;
-            }
+.info-item span {
+    color: #3b82f6;
+    font-size: 28px;
+}
 
-            .sidebar {
-                display: none;
-            }
-        }
-    </style>
+.info-item strong {
+    color: white;
+    font-size: 16px;
+}
+
+.info-item p {
+    margin: 4px 0 0;
+    font-size: 14px;
+}
+
+#chatPage {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 28px 36px;
+    overflow-y: auto;
+}
+
+.message {
+    width: fit-content;
+    max-width: 78%;
+    padding: 14px 18px;
+    margin: 10px 0;
+    border-radius: 18px;
+    line-height: 1.45;
+    font-size: 15px;
+    white-space: pre-line;
+}
+
+.bot {
+    background: rgba(15,23,42,0.85);
+    color: white;
+    border: 1px solid rgba(59,130,246,0.35);
+}
+
+.user {
+    margin-left: auto;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+}
+
+.action-zone {
+    padding: 14px 34px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.devis-button {
+    width: 100%;
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.input-area {
+    display: flex;
+    gap: 12px;
+    padding: 16px 34px 28px;
+}
+
+.input-area input {
+    flex: 1;
+    background: rgba(15,23,42,0.75);
+    color: white;
+    border: 1px solid rgba(59,130,246,0.45);
+    border-radius: 28px;
+    padding: 15px 20px;
+    outline: none;
+    font-size: 15px;
+}
+
+button.send {
+    width: 52px;
+    height: 52px;
+    border: none;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+}
+
+.typing-box {
+    width: 86px;
+    height: 42px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(59,130,246,0.35);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0;
+}
+
+.typing-dots {
+    display: flex;
+    gap: 7px;
+    color: #60a5fa;
+    font-size: 20px;
+}
+
+.typing-dots span {
+    animation: blink 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+.typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+    0% { opacity: 0.2; }
+    50% { opacity: 1; }
+    100% { opacity: 0.2; }
+}
+
+.price {
+    font-weight: 800;
+    color: #60a5fa;
+}
+
+.reservation-btn, .paypal-btn, .whatsapp-btn, .pdf-link {
+    display: block;
+    width: fit-content;
+    margin: 12px 0;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    color: white;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.pdf-link {
+    font-size: 13px;
+    padding: 9px 14px;
+    background: rgba(15,23,42,0.9);
+    border: 1px solid rgba(59,130,246,0.45);
+    color: #93c5fd;
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+@media (max-width: 850px) {
+    .app {
+        width: 95%;
+        height: 92vh;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .header {
+        padding: 28px;
+    }
+
+    .login h2 {
+        font-size: 36px;
+    }
+
+    .bottom-info {
+        display: none;
+    }
+}
+</style>
 </head>
 
 <body>
@@ -289,42 +471,78 @@
 
     <div class="sidebar">
         <div>
-            <div class="brand">Sophia Premium</div>
-            <div class="subtitle">
-                Assistant intelligent pour location de véhicules.
-                Devis, réservation et accompagnement client.
+            <div class="logo-area">
+                <div class="logo">S</div>
+                <div class="brand">
+                    Sophia
+                    <span>PREMIUM</span>
+                </div>
             </div>
-        </div>
 
-        <div class="badge">
-            Réponse instantanée • Devis personnalisé • Expérience premium
+            <div class="sidebar-title">
+                Votre assistant<br>
+                <span class="blue">intelligent</span> pour la<br>
+                location de véhicules
+            </div>
+
+            <div class="sidebar-text">
+                Devis, réservation et accompagnement client simplifiés et automatisés.
+            </div>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <div>
+                        <strong>Réponse instantanée</strong>
+                        <p>24h/24, 7j/7</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📄</div>
+                    <div>
+                        <strong>Devis personnalisés</strong>
+                        <p>en quelques secondes</p>
+                    </div>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🛡️</div>
+                    <div>
+                        <strong>Expérience premium</strong>
+                        <p>sécurisée</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <div class="main">
 
         <div class="header">
-            <div class="avatar">S</div>
+            <div class="avatar">👤</div>
             <div>
-                <strong>Sophia</strong><br>
-                <span class="status">Assistante premium • En ligne</span>
+                <strong>Bonjour Sophia</strong><br>
+                <span class="status">Assistante premium • <span class="online">En ligne</span></span>
             </div>
         </div>
 
         <div id="loginPage" class="login">
+            <div class="lock-circle">🔒</div>
             <h2>Accès sécurisé</h2>
-            <p>Entrez le mot de passe pour accéder à la démonstration premium.</p>
+            <p>Entrez le mot de passe pour accéder<br>à la démonstration premium.</p>
 
-            <div class="password-row">
+            <div class="password-box">
+                <span>🔒</span>
                 <input type="password" id="passwordInput" placeholder="Mot de passe">
-                <button class="send" onclick="togglePassword()">👁</button>
-                <button class="send" onclick="checkPassword()">➤</button>
+                <button class="eye-btn" onclick="togglePassword()">👁</button>
             </div>
 
+            <button class="login-btn" onclick="checkPassword()">Accéder à la démonstration →</button>
             <div id="loginError" class="error">Mot de passe incorrect</div>
         </div>
 
-        <div id="chatPage" style="display:none; flex:1; flex-direction:column; min-height:0;">
+        <div id="chatPage">
             <div class="chat-box" id="chatBox">
                 <div class="message bot">
 Bienvenue.
@@ -341,6 +559,23 @@ Je peux répondre à vos questions, générer un devis personnalisé et vous acc
             <div class="input-area">
                 <input type="text" id="message" placeholder="Écrivez votre message...">
                 <button class="send" onclick="sendMessage()">➤</button>
+            </div>
+        </div>
+
+        <div class="bottom-info">
+            <div class="info-item">
+                <span>🛡️</span>
+                <div><strong>Sécurisé</strong><p>Données protégées</p></div>
+            </div>
+
+            <div class="info-item">
+                <span>🕒</span>
+                <div><strong>Disponible 24/7</strong><p>Sans interruption</p></div>
+            </div>
+
+            <div class="info-item">
+                <span>🎧</span>
+                <div><strong>Support dédié</strong><p>Accompagnement</p></div>
             </div>
         </div>
 
@@ -374,16 +609,6 @@ let donneesReservation = {
 
 const lienPaypal = "https://www.paypal.me/AdamJaillet118";
 const lienWhatsapp = "https://wa.me/33781755710";
-function addWhatsappButton() {
-    const link = document.createElement("a");
-    link.href = lienWhatsapp;
-    link.target = "_blank";
-    link.classList.add("whatsapp-btn");
-    link.innerText = "Contacter sur WhatsApp";
-
-    chatBox.appendChild(link);
-    chatBox.scrollTop = chatBox.scrollHeight;
-}
 
 function attendre(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -408,6 +633,7 @@ async function checkPassword() {
 
     if (data.success) {
         document.getElementById("loginPage").style.display = "none";
+        document.querySelector(".bottom-info").style.display = "none";
         document.getElementById("chatPage").style.display = "flex";
 
         input = document.getElementById("message");
