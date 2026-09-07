@@ -1,20 +1,26 @@
 {
-  "rs3": {
-    "nom": "RS3",
-    "prix_jour": 120,
-    "caution": 1000,
-    "kilometrage": "300 km/jour + 0,25€/km supplémentaire"
+  "renaultclio5": {
+    "nom": "Renault Clio 5",
+    "prix_jour": 35,
+    "caution": 500,
+    "kilometrage": "200 km/jour + 0,20€/km supplémentaire"
   },
-  "a45s": {
-    "nom": "A45S",
-    "prix_jour": 130,
-    "caution": 1200,
-    "kilometrage": "300 km/jour + 0,25€/km supplémentaire"
+  "peugeot308": {
+    "nom": "Peugeot 308",
+    "prix_jour": 45,
+    "caution": 600,
+    "kilometrage": "200 km/jour + 0,20€/km supplémentaire"
   },
-  "golf8r": {
-    "nom": "Golf 8R",
-    "prix_jour": 90,
-    "caution": 900,
-    "kilometrage": "300 km/jour + 0,25€/km supplémentaire"
+  "peugeot3008": {
+    "nom": "Peugeot 3008",
+    "prix_jour": 65,
+    "caution": 800,
+    "kilometrage": "250 km/jour + 0,20€/km supplémentaire"
+  },
+  "volkswagentiguan": {
+    "nom": "Volkswagen Tiguan",
+    "prix_jour": 70,
+    "caution": 850,
+    "kilometrage": "250 km/jour + 0,20€/km supplémentaire"
   }
 }

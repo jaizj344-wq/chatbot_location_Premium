@@ -1,13 +1,13 @@
 [
   {
     "question": "Quel est le prix total de la location ?",
-    "mots_cles": ["location","rs3", "Golf8r","Golf 8r", "A45s", "tarif", "cout", "coût", "payer", "total"],
+    "mots_cles": ["location","clio", "308", "3008", "tiguan", "tarif", "cout", "coût", "payer", "total"],
     "reponse": "Le prix total TTC de la location est indiqué dans le devis."
   },
   {
     "question": "Quel est le montant de la caution ?",
     "mots_cles": ["caution", "garantie", "depot", "dépôt"],
-    "reponse": "La caution demandée est de 1000€. Elle est bloquée sur votre carte bancaire et restituée après vérification du véhicule."
+    "reponse": "Le montant de la caution dépend du véhicule loué (entre 500€ et 850€ selon le modèle). Elle est bloquée sur votre carte bancaire et restituée après vérification du véhicule."
   },
   {
     "question": "Quel carburant utiliser ?",
@@ -22,7 +22,7 @@
   {
     "question": "Quel est le kilométrage inclus ?",
     "mots_cles": ["kilometrage", "kilométrage", "km", "kilometre", "kilomètre"],
-    "reponse": "200 km par jour sont inclus. Les kilomètres supplémentaires sont facturés selon le contrat."
+    "reponse": "Le kilométrage inclus dépend du véhicule loué (200 à 250 km/jour selon le modèle). Les kilomètres supplémentaires sont facturés selon le contrat."
   },
   {
     "question": "Quels documents faut-il fournir ?",

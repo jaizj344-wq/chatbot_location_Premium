@@ -799,6 +799,7 @@ let donneesReservation = {
 
 const lienPaypal = "https://www.paypal.me/AdamJaillet118";
 const lienWhatsapp = "https://wa.me/33781755710";
+const vehiculesDisponibles = {{ vehicules.values() | map(attribute='nom') | list | tojson }};
 
 function attendre(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
@@ -874,7 +875,8 @@ async function demarrerDevis() {
     await attendre(1500);
     removeTypingMessage();
 
-    addMessage("Très bien. Pour établir votre devis, quel véhicule souhaitez-vous louer ?\n\nVéhicules disponibles :\n• RS3\n• A45S\n• Golf 8R", "bot");
+    let liste = vehiculesDisponibles.map(v => "• " + v).join("\n");
+    addMessage("Très bien. Pour établir votre devis, quel véhicule souhaitez-vous louer ?\n\nVéhicules disponibles :\n" + liste, "bot");
 }
 
 async function sendMessage() {

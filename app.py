@@ -35,7 +35,7 @@ def contient_mot_entier(message, mot_cle):
 
 @app.route("/")
 def home():
-    return render_template("index.html", faq=faq)
+    return render_template("index.html", faq=faq, vehicules=vehicules)
 
 @app.route("/verifier-mdp", methods=["POST"])
 def verifier_mdp():
